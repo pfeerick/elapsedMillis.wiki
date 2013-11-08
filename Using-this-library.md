@@ -101,4 +101,4 @@ Both elapsedMillis and elapsedMicros can increase by more than 1 count. Therefor
 Internally, elapsedMillis and elapsedMicros use millis and micros. They handle roll over automatically, and are much easier to use. 
 
 ##Acknowledgements
-The initial content for this page was directly based (read copied) from the [Teensyduino Delay and Timing Functions reference page](http://www.pjrc.com/teensy/td_timing.html), mainly due to the fact that since this is a port of that functionality for the Arduino platform. 
+The initial content for this page was directly based (read copied) from the [Teensyduino Delay and Timing Functions reference page](http://www.pjrc.com/teensy/td_timing.html), mainly due to the fact that this is a port of that functionality for the Arduino platform. 
