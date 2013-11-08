@@ -68,7 +68,7 @@ You can repeat a task at regular intervals by checking if enough time as elapsed
         }
     }
 
-In this example, each interval is substracted from the elapsed time, which automatically adjusts for any latency. Imagine if if the 'Serial.println()' for Test1 takes more than 4 ms, and during that time sinceTest2 increases to 2704. Because 2700 is substracted, it will start over at 4, so the next Test2 may print 4 ms early, aligned to the original schedule.
+In this example, each interval is substracted from the elapsed time, which automatically adjusts for any latency. Imagine if if the `Serial.println()` for Test1 takes more than 4 ms, and during that time sinceTest2 increases to 2704. Because 2700 is substracted, it will start over at 4, so the next Test2 may print 4 ms early, aligned to the original schedule.
 
 If you do not care about maintaining the original schedule, or the time between events must not be less than intended, you would set the variable back to zero instead of substracting.
 
