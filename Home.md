@@ -1,7 +1,7 @@
-#Using elapsedMillis & elapsedMicros
+# Using elapsedMillis & elapsedMicros
 These special variable types automatically increase as time elapses. It's easy to check if a certain time has elapsed, while your program performs other work or checks for user input.
 
-#Responsiveness To User Input
+# Responsiveness To User Input
 When using delay(), your code can not respond to user input while the delay is happening. In this example, a pushbutton has quick response, but a task is performed every 2.5 seconds.
 
 ```arduino
@@ -35,7 +35,7 @@ void loop()
 }
 ```
 
-#Repeating Multiple Tasks At Regular Intervals
+# Repeating Multiple Tasks At Regular Intervals
 You can repeat a task at regular intervals by checking if enough time as elapsed since the task was performed last. In this example, 3 lines are printed, each at its own interval. Computing the correct delay() numbers for this sequence would be difficult!
 
 ```arduino
@@ -76,7 +76,7 @@ In this example, each interval is substracted from the elapsed time, which autom
 
 If you do not care about maintaining the original schedule, or the time between events must not be less than intended, you would set the variable back to zero instead of substracting.
 
-#Timeout Waiting For Input
+# Timeout Waiting For Input
 When waiting for input, especially data from a computer, usually it's good to give up after a "timeout". Using elapsedMillis makes this easy.
 
 ```arduino
@@ -100,12 +100,12 @@ void loop()     // each time loop() runs,
 
 When elapsedMillis is created as a local variable (inside the function), it automatically starts at zero each time the function executes.
 
-#Avoid Timing Pitfalls
+# Avoid Timing Pitfalls
 Both elapsedMillis and elapsedMicros can increase by more than 1 count. Therefore, equality compare "==" is never a good approach. Such a program may usually work, but could fail on rare and random circumstances. Checking should always be done with ">" or "<" or ">=" or "<=".
 
-#System Time: millis() & micros()
+# System Time: millis() & micros()
 Internally, elapsedMillis and elapsedMicros use millis and micros. They handle roll over automatically, and are much easier to use. 
 
-##Acknowledgements
+## Acknowledgements
 The initial content for this page was directly based (read copied) from the [Teensyduino Delay and Timing Functions reference page](http://www.pjrc.com/teensy/td_timing.html), mainly due to the fact that this is a port of that functionality for the Arduino platform. 
 
