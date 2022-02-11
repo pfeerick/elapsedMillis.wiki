@@ -39,7 +39,7 @@ void loop()
 ```
 
 # Repeating Multiple Tasks At Regular Intervals
-You can repeat a task at regular intervals by checking if enough time as elapsed since the task was performed last. In this example, 3 lines are printed, each at its own interval. Computing the correct delay() numbers for this sequence would be difficult!
+You can repeat a task at regular intervals by checking if enough time has elapsed since the task was performed last. In this example, 3 lines are printed, each at its own interval. Computing the correct delay() numbers for this sequence would be difficult!
 
 ```arduino
 // create elapsedMillis outside loop(), to
