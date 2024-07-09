@@ -1,11 +1,15 @@
-# Using elapsedMillis & elapsedMicros
-These special variable types automatically increase as time elapses. It's easy to check if a certain time has elapsed, while your program performs other work or checks for user input.
+# Installation
+
+To use this library, open the Library Manager in the Arduino IDE and install it from there.
+
+# Using elapsedMicros, elapsedMillis & elapsedSeconds
+These special variable types automatically increase as time elapses. It's easy to check if a certain time has elapsed, while your program performs other work or checks for user input. 
 
 # Interval variable type
 When using a variable to set or store your delay intervals, you need to keep in mind how big a number the various variables, else there may be overflow, and the interval not be what you intend, or may not work at all! A 16 bit int (i.e. Arduino Uno, Mega) will roll over if use a number bigger than 32,767 - or 32.7 seconds! What it rolls over to depends upon whether you are using a signed or unsigned data type. A signed data type will roll over to the most negative number that data type can store - i.e. -32,768 for a 16 bit unsigned int. If it is a unsigned data, such as an 16bit unsigned int, it can store a number as large as 65,535, and will roll over to 0. If you need a larger delay than 65,536 milliseconds (65.5 seconds), you will need to use an unsigned long, which will allow for delays of up to 49.7 days! Check out the [Arduino Reference documentation on variables](https://www.arduino.cc/reference/en/#variables) for more information on this topic. 
 
 # Responsiveness To User Input
-When using delay(), your code can not respond to user input while the delay is happening. In this example, a pushbutton has quick response, but a task is performed every 2.5 seconds.
+When using delay(), your code can not respond to user input while the delay is happening. In this example, a push button has quick response, but a task is performed every 2.5 seconds.
 
 ```arduino
 #include <Bounce.h>
@@ -107,8 +111,7 @@ When elapsedMillis is created as a local variable (inside the function), it auto
 Both elapsedMillis and elapsedMicros can increase by more than 1 count. Therefore, equality compare "==" is never a good approach. Such a program may usually work, but could fail on rare and random circumstances. Checking should always be done with ">" or "<" or ">=" or "<=".
 
 # System Time: millis() & micros()
-Internally, elapsedMillis and elapsedMicros use millis and micros. They handle roll over automatically, and are much easier to use. 
+Internally, elapsedMillis and elapsedMicros respectively use millis and micros. They handle roll over automatically, and are much easier to use. elapsedSeconds also uses millis, and does some modular arithmetic to ensure roll over is handled correctly, since some integer math is also involved. 
 
 ## Acknowledgements
 The initial content for this page was directly based (read copied) from the [Teensyduino Delay and Timing Functions reference page](http://www.pjrc.com/teensy/td_timing.html), mainly due to the fact that this is a port of that functionality for the Arduino platform. 
-
